@@ -312,6 +312,13 @@ namespace Zabezpieczator
             ZapiszListe(l);
         }
 
+        /// <summary>Zdejmuje ochronę ze wszystkich folderów z listy (używane przy odinstalowaniu).</summary>
+        public static void OdbezpieczWszystkie()
+        {
+            foreach (var w in Lista()) Odbezpiecz(w.Sciezka);
+            Log("Zdjęto ochronę ze wszystkich folderów.");
+        }
+
         /// <summary>Ponownie nakłada ochronę na wszystkie foldery z listy (np. po zmianach zrobionych ręcznie).</summary>
         public static void NaprawWszystkie()
         {

@@ -118,10 +118,10 @@
       <h1>Foldery, których <span>uczeń nie usunie</span>.</h1>
       <p class="lead">Zabezpieczator chroni wybrane foldery na szkolnych komputerach z Windows. Uczniowie mogą otwierać pliki, ale nie usuną ani folderu, ani niczego w środku. Usunąć je może tylko administrator.</p>
       <div class="cta">
-        <a class="btn" href="Zabezpieczator.exe" download>⬇ Pobierz Zabezpieczator.exe</a>
+        <a class="btn" href="Zabezpieczator-Setup.exe" download>⬇ Pobierz instalator</a>
         <a class="btn2" href="#instrukcja">Jak zacząć?</a>
       </div>
-      <p class="meta">Wersja 1.0 · Windows 10 / 11 · 52 KB · nie wymaga instalacji · darmowy</p>
+      <p class="meta">Wersja 1.0 · Windows 10 / 11 · Zabezpieczator-Setup.exe (200 KB) · darmowy</p>
     </div>
 
     <div class="okno" aria-label="Podgląd okna programu">
@@ -157,7 +157,7 @@
       <div class="karta"><div class="ik">🔒</div><h3>Nie da się obejść</h3><p>Uczeń nie zmieni uprawnień nawet pliku, który sam dodał, bo wpis „OWNER RIGHTS” odbiera twórcy pliku prawo do zmiany zabezpieczeń.</p></div>
       <div class="karta"><div class="ik">✏️🚫</div><h3>Bez zmiany nazw</h3><p>Zmiana nazwy i przenoszenie pliku też wymagają prawa usuwania, więc pliki zostają dokładnie tam, gdzie je zostawiłeś.</p></div>
       <div class="karta"><div class="ik">📋</div><h3>Lista i dziennik</h3><p>Program pamięta wszystkie chronione foldery, pokazuje ich stan i zapisuje każdą operację w <code>C:\ProgramData\Zabezpieczator\dziennik.log</code>.</p></div>
-      <div class="karta"><div class="ik">⚡</div><h3>Jeden plik .exe</h3><p>Nie trzeba niczego instalować. Program korzysta z .NET Framework 4.8, który jest już w każdym Windows 10 i 11.</p></div>
+      <div class="karta"><div class="ik">⚡</div><h3>Prosty instalator</h3><p>Instaluje się do Program Files, dodaje skrót w menu Start i daje się odinstalować z „Aplikacji”. Korzysta z .NET Framework 4.8, który jest już w Windows 10 i 11.</p></div>
     </div>
   </div>
 </section>
@@ -167,8 +167,8 @@
     <h2>Instrukcja</h2>
     <p class="pod">Całość zajmuje mniej niż minutę na jednym komputerze.</p>
     <div class="kroki">
-      <div class="krok"><h3>Pobierz program na konto administratora</h3><p>Kliknij <b>Pobierz Zabezpieczator.exe</b>. Jeśli Windows SmartScreen pokaże ostrzeżenie „System Windows ochronił komputer”, kliknij <b>Więcej informacji → Uruchom mimo to</b>. Program nie ma płatnego podpisu cyfrowego, dlatego pojawia się ten komunikat.</p></div>
-      <div class="krok"><h3>Uruchom i potwierdź UAC</h3><p>Program sam poprosi o uprawnienia administratora. Na koncie ucznia się nie uruchomi.</p></div>
+      <div class="krok"><h3>Pobierz i zainstaluj na koncie administratora</h3><p>Kliknij <b>Pobierz instalator</b> i uruchom <code>Zabezpieczator-Setup.exe</code>. Jeśli Windows SmartScreen pokaże „System Windows ochronił komputer”, kliknij <b>Więcej informacji → Uruchom mimo to</b> (program nie ma płatnego podpisu cyfrowego). Potwierdź okno UAC i kliknij <b>Dalej → Zainstaluj</b>.</p></div>
+      <div class="krok"><h3>Uruchom Zabezpieczator</h3><p>Z menu Start lub skrótu na Pulpicie. Program zawsze prosi o uprawnienia administratora, więc na koncie ucznia się nie uruchomi.</p></div>
       <div class="krok"><h3>Wybierz tryb i kliknij „Zabezpiecz folder…”</h3><p>Wskaż folder, np. <code>C:\Szkola\Materialy</code>, i potwierdź. Stan na liście zmieni się na zielony <b>Zabezpieczony</b>.</p></div>
       <div class="krok"><h3>Daj uczniom skrót na Pulpit</h3><p>Najlepiej trzymać chronione foldery w <code>C:\</code> (np. <code>C:\Szkola</code>), a uczniom dać tylko skrót. Folder położony bezpośrednio na Pulpicie ucznia da się przenieść lub przemianować (choć zawartości nadal nie da się usunąć). Program ostrzeże, jeśli wybierzesz takie miejsce.</p></div>
       <div class="krok"><h3>Chcesz coś usunąć? Zaloguj się jako administrator</h3><p>Usuń normalnie w Eksploratorze i potwierdź okno „Potrzebujesz uprawnień administratora”. Albo zaznacz folder w programie i kliknij <b>Odbezpiecz zaznaczony</b>, żeby przywrócić zwykłe uprawnienia.</p></div>
@@ -200,7 +200,8 @@
 <pre>Zabezpieczator.exe /zabezpiecz "C:\Szkola\Materialy"
 Zabezpieczator.exe /zabezpiecz "C:\Szkola\Prace uczniow" /zapis
 Zabezpieczator.exe /odbezpiecz "C:\Szkola\Materialy"
-Zabezpieczator.exe /napraw        &lt;- ponownie nakłada ochronę na wszystkie foldery z listy</pre>
+Zabezpieczator.exe /napraw                &lt;- ponownie nakłada ochronę na wszystkie foldery z listy
+Zabezpieczator.exe /odbezpieczwszystkie   &lt;- zdejmuje ochronę ze wszystkich folderów</pre>
     <p class="pod" style="margin-top:18px">Co dokładnie ustawia program na chronionym folderze (dziedziczenie z folderu nadrzędnego zostaje wyłączone):</p>
 <pre>Właściciel:        BUILTIN\Administratorzy  (cały folder i zawartość)
 Administratorzy:   Pełna kontrola
@@ -219,6 +220,8 @@ OWNER RIGHTS:      tak samo jak Użytkownicy (twórca pliku nie zmieni uprawnie�
     <details><summary>Czy da się zabezpieczyć cały dysk albo folder Windows?</summary><p>Nie. Program celowo blokuje dyski, foldery systemowe, Program Files, ProgramData, AppData i całe profile użytkowników, bo zmiana ich uprawnień mogłaby uszkodzić system.</p></details>
     <details><summary>Czy działa na pendrive lub dysku sieciowym?</summary><p>Zabezpieczenie działa tylko na dyskach z systemem plików NTFS. Pendrive’y z FAT32/exFAT nie obsługują uprawnień. Na udziałach sieciowych lepiej ustawić uprawnienia bezpośrednio na serwerze.</p></details>
     <details><summary>Jak wszystko cofnąć?</summary><p>Zaznacz folder na liście i kliknij <b>Odbezpiecz zaznaczony</b>. Folder znowu dziedziczy zwykłe uprawnienia z folderu nadrzędnego.</p></details>
+    <details><summary>Jak odinstalować program?</summary><p>Ustawienia → Aplikacje → Zabezpieczator → Odinstaluj (tylko administrator). Odinstalator zapyta, czy zdjąć ochronę z folderów. Jeśli wybierzesz „Nie”, foldery zostaną zabezpieczone także po usunięciu programu.</p></details>
+    <details><summary>Jak zainstalować na wielu komputerach naraz?</summary><p>Instalator obsługuje tryb cichy: <code>Zabezpieczator-Setup.exe /S</code>. Potem foldery można zabezpieczyć poleceniem <code>"C:\Program Files\Zabezpieczator\Zabezpieczator.exe" /zabezpiecz "C:\Szkola"</code>.</p></details>
   </div>
 </section>
 

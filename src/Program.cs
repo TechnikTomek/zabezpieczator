@@ -11,6 +11,7 @@ namespace Zabezpieczator
         ///   Zabezpieczator.exe /zabezpiecz "C:\Szkola\Materialy" [/zapis]
         ///   Zabezpieczator.exe /odbezpiecz "C:\Szkola\Materialy"
         ///   Zabezpieczator.exe /napraw
+        ///   Zabezpieczator.exe /odbezpieczwszystkie
         /// Kod wyjścia: 0 = sukces, 1 = błąd, 2 = brak uprawnień administratora.
         /// </summary>
         [STAThread]
@@ -36,6 +37,9 @@ namespace Zabezpieczator
                             return 0;
                         case "odbezpiecz":
                             Ochrona.Odbezpiecz(args[1]);
+                            return 0;
+                        case "odbezpieczwszystkie":
+                            Ochrona.OdbezpieczWszystkie();
                             return 0;
                         case "napraw":
                             Ochrona.NaprawWszystkie();
