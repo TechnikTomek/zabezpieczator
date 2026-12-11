@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zabezpieczator – ochrona folderów przed usunięciem | SP 6 im. M. E. Andriollego</title>
+<meta name="description" content="Zabezpieczator – darmowy program dla Windows, który chroni foldery i pliki szkolne przed usunięciem przez uczniów. Usunąć je może tylko administrator.">
+<link rel="icon" href="favicon.png">
+<style>
+  :root{
+    --granat:#122d5c; --granat2:#1c3f7d; --niebieski:#2563eb; --zloty:#facc15;
+    --tlo:#f4f6fa; --tekst:#1b2333; --szary:#5b6578; --zielony:#16803d; --czerwony:#b91c1c;
+    --promien:14px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--tekst);background:var(--tlo);line-height:1.6}
+  a{color:var(--niebieski)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+
+  nav{background:var(--granat);color:#fff;position:sticky;top:0;z-index:10}
+  nav .wrap{display:flex;align-items:center;gap:14px;height:60px}
+  nav img{width:34px;height:34px}
+  nav b{font-size:1.15rem;letter-spacing:.2px}
+  nav .links{margin-left:auto;display:flex;gap:20px}
+  nav .links a{color:#cfdaf0;text-decoration:none;font-size:.95rem}
+  nav .links a:hover{color:#fff}
+
+  header{background:linear-gradient(160deg,var(--granat) 0%,var(--granat2) 60%,#2a56a8 100%);color:#fff;padding:64px 0 90px}
+  header .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+  .szkola{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);padding:5px 12px;border-radius:999px;font-size:.88rem;color:#dbe6fb}
+  h1{font-size:3rem;line-height:1.1;margin:18px 0 14px}
+  h1 span{color:var(--zloty)}
+  .lead{font-size:1.15rem;color:#d9e3f6;max-width:34em}
+  .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px;align-items:center}
+  .btn{display:inline-flex;align-items:center;gap:10px;background:var(--zloty);color:#1b2333;font-weight:700;text-decoration:none;padding:14px 24px;border-radius:10px;font-size:1.05rem;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+  .btn:hover{filter:brightness(1.05);transform:translateY(-1px)}
+  .btn2{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.4)}
+  .meta{font-size:.85rem;color:#b9c8e6;margin-top:12px}
+
+  /* makieta okna programu */
+  .okno{background:#f5f7fa;border-radius:10px;box-shadow:0 24px 60px rgba(0,0,0,.4);overflow:hidden;color:#1b2333;font-size:.8rem}
+  .okno .pasek{background:#fff;height:30px;display:flex;align-items:center;padding:0 10px;font-size:.75rem;color:#444;border-bottom:1px solid #e4e7ee}
+  .okno .pasek i{margin-left:auto;letter-spacing:12px;font-style:normal;color:#999}
+  .okno .nagl{background:var(--granat);color:#fff;padding:10px 14px}
+  .okno .nagl b{font-size:1.15rem;display:block}
+  .okno .nagl small{color:#c8d6f0}
+  .okno .tresc{padding:10px 14px}
+  .okno table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #dfe3ea}
+  .okno td,.okno th{padding:5px 8px;text-align:left;border-bottom:1px solid #eef0f4}
+  .okno th{background:#f0f2f6;font-weight:600}
+  .ok{color:var(--zielony)} .bad{color:var(--czerwony)}
+  .okno .przyciski{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+  .okno .przyciski span{color:#fff;padding:6px 9px;border-radius:4px;font-size:.72rem}
+
+  section{padding:70px 0}
+  h2{font-size:2rem;margin:0 0 10px;color:var(--granat)}
+  .pod{color:var(--szary);margin:0 0 34px;max-width:46em}
+  .karty{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  .karta{background:#fff;border-radius:var(--promien);padding:24px;box-shadow:0 2px 10px rgba(18,45,92,.07);border:1px solid #e6eaf2}
+  .karta .ik{font-size:1.8rem}
+  .karta h3{margin:8px 0 6px;font-size:1.1rem}
+  .karta p{margin:0;color:var(--szary);font-size:.96rem;overflow-wrap:anywhere}
+
+  .kroki{counter-reset:k;display:grid;gap:16px}
+  .krok{background:#fff;border-radius:var(--promien);padding:20px 22px 20px 74px;position:relative;border:1px solid #e6eaf2}
+  .krok::before{counter-increment:k;content:counter(k);position:absolute;left:20px;top:18px;width:38px;height:38px;border-radius:50%;background:var(--granat);color:#fff;display:grid;place-items:center;font-weight:700}
+  .krok h3{margin:0 0 4px;font-size:1.05rem}
+  .krok p{margin:0;color:var(--szary)}
+
+  .tryby{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:var(--promien);overflow:hidden;border:1px solid #e6eaf2}
+  table.t th,table.t td{padding:12px 16px;border-bottom:1px solid #eef0f4;text-align:left}
+  table.t th{background:var(--granat);color:#fff;font-weight:600}
+  table.t td:not(:first-child){text-align:center;font-size:1.1rem}
+
+  .alt{background:#fff}
+  code,pre{font-family:Consolas,"Cascadia Mono",monospace}
+  pre{background:#0f1a2e;color:#d6e2ff;padding:18px 20px;border-radius:10px;overflow:auto;font-size:.9rem}
+  .uwaga{background:#fff8e1;border:1px solid #f3d37a;border-radius:var(--promien);padding:18px 22px;margin-top:22px}
+  .uwaga b{color:#7a5300}
+  details{background:#fff;border:1px solid #e6eaf2;border-radius:10px;padding:14px 18px;margin-bottom:10px}
+  summary{cursor:pointer;font-weight:600;color:var(--granat)}
+  details p{color:var(--szary);margin:10px 0 0}
+
+  footer{background:var(--granat);color:#b9c8e6;padding:30px 0;font-size:.9rem}
+  footer .wrap{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  footer img{width:40px}
+  footer a{color:#fff}
+
+  @media (max-width:860px){
+    header .wrap,.tryby{grid-template-columns:1fr}
+    .karty{grid-template-columns:1fr}
+    h1{font-size:2.3rem}
+    nav .links{display:none}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <img src="logo.png" alt="">
+    <b>Zabezpieczator</b>
+    <div class="links">
+      <a href="#jak">Jak działa</a>
+      <a href="#instrukcja">Instrukcja</a>
+      <a href="#tryby">Tryby</a>
+      <a href="#pytania">Pytania</a>
+    </div>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap">
+    <div>
+      <span class="szkola">🏫 Szkoła Podstawowa Nr 6 im. Michała Elwiro Andriollego</span>
+      <h1>Foldery, których <span>uczeń nie usunie</span>.</h1>
+      <p class="lead">Zabezpieczator chroni wybrane foldery na szkolnych komputerach z Windows. Uczniowie mogą otwierać pliki, ale nie usuną ani folderu, ani niczego w środku. Usunąć je może tylko administrator.</p>
+      <div class="cta">
+        <a class="btn" href="Zabezpieczator.exe" download>⬇ Pobierz Zabezpieczator.exe</a>
+        <a class="btn2" href="#instrukcja">Jak zacząć?</a>
+      </div>
+      <p class="meta">Wersja 1.0 · Windows 10 / 11 · 52 KB · nie wymaga instalacji · darmowy</p>
+    </div>
+
+    <div class="okno" aria-label="Podgląd okna programu">
+      <div class="pasek">Zabezpieczator – SP 6 <i>– ▢ ✕</i></div>
+      <div class="nagl"><b>🛡 Zabezpieczator</b><small>ochrona folderów przed usunięciem</small></div>
+      <div class="tresc">
+        <b>Zabezpieczone foldery:</b>
+        <table>
+          <tr><th>Folder</th><th>Stan</th></tr>
+          <tr class="ok"><td>C:\Szkola\Materialy</td><td>Zabezpieczony – tylko odczyt</td></tr>
+          <tr class="ok"><td>C:\Szkola\Prace uczniow</td><td>Zapis bez usuwania</td></tr>
+          <tr class="ok"><td>C:\Szkola\Programy</td><td>Zabezpieczony – tylko odczyt</td></tr>
+          <tr class="bad"><td>D:\Konkurs</td><td>NIEZABEZPIECZONY</td></tr>
+        </table>
+        <div class="przyciski">
+          <span style="background:#16803d">Zabezpiecz folder…</span>
+          <span style="background:#b91c1c">Odbezpiecz</span>
+          <span style="background:#122d5c">Sprawdź stan</span>
+          <span style="background:#122d5c">Napraw wszystkie</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="jak">
+  <div class="wrap">
+    <h2>Jak to działa?</h2>
+    <p class="pod">Program nie działa w tle i niczego nie spowalnia. Ustawia jednorazowo uprawnienia systemu plików NTFS, czyli te same zabezpieczenia, których Windows używa do ochrony własnych plików.</p>
+    <div class="karty">
+      <div class="karta"><div class="ik">🗑️🚫</div><h3>Brak usuwania</h3><p>Konta uczniów nie mają prawa „Usuwanie” ani „Usuwanie podfolderów i plików”. Kosz, Shift+Delete czy wiersz poleceń nic tu nie pomogą.</p></div>
+      <div class="karta"><div class="ik">🔑</div><h3>Tylko administrator</h3><p>Właścicielem folderu zostaje grupa Administratorzy. Tylko konto z uprawnieniami administratora (po potwierdzeniu UAC) może usunąć folder albo zdjąć ochronę.</p></div>
+      <div class="karta"><div class="ik">🔒</div><h3>Nie da się obejść</h3><p>Uczeń nie zmieni uprawnień nawet pliku, który sam dodał, bo wpis „OWNER RIGHTS” odbiera twórcy pliku prawo do zmiany zabezpieczeń.</p></div>
+      <div class="karta"><div class="ik">✏️🚫</div><h3>Bez zmiany nazw</h3><p>Zmiana nazwy i przenoszenie pliku też wymagają prawa usuwania, więc pliki zostają dokładnie tam, gdzie je zostawiłeś.</p></div>
+      <div class="karta"><div class="ik">📋</div><h3>Lista i dziennik</h3><p>Program pamięta wszystkie chronione foldery, pokazuje ich stan i zapisuje każdą operację w <code>C:\ProgramData\Zabezpieczator\dziennik.log</code>.</p></div>
+      <div class="karta"><div class="ik">⚡</div><h3>Jeden plik .exe</h3><p>Nie trzeba niczego instalować. Program korzysta z .NET Framework 4.8, który jest już w każdym Windows 10 i 11.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="instrukcja" class="alt">
+  <div class="wrap">
+    <h2>Instrukcja</h2>
+    <p class="pod">Całość zajmuje mniej niż minutę na jednym komputerze.</p>
+    <div class="kroki">
+      <div class="krok"><h3>Pobierz program na konto administratora</h3><p>Kliknij <b>Pobierz Zabezpieczator.exe</b>. Jeśli Windows SmartScreen pokaże ostrzeżenie „System Windows ochronił komputer”, kliknij <b>Więcej informacji → Uruchom mimo to</b>. Program nie ma płatnego podpisu cyfrowego, dlatego pojawia się ten komunikat.</p></div>
+      <div class="krok"><h3>Uruchom i potwierdź UAC</h3><p>Program sam poprosi o uprawnienia administratora. Na koncie ucznia się nie uruchomi.</p></div>
+      <div class="krok"><h3>Wybierz tryb i kliknij „Zabezpiecz folder…”</h3><p>Wskaż folder, np. <code>C:\Szkola\Materialy</code>, i potwierdź. Stan na liście zmieni się na zielony <b>Zabezpieczony</b>.</p></div>
+      <div class="krok"><h3>Daj uczniom skrót na Pulpit</h3><p>Najlepiej trzymać chronione foldery w <code>C:\</code> (np. <code>C:\Szkola</code>), a uczniom dać tylko skrót. Folder położony bezpośrednio na Pulpicie ucznia da się przenieść lub przemianować (choć zawartości nadal nie da się usunąć). Program ostrzeże, jeśli wybierzesz takie miejsce.</p></div>
+      <div class="krok"><h3>Chcesz coś usunąć? Zaloguj się jako administrator</h3><p>Usuń normalnie w Eksploratorze i potwierdź okno „Potrzebujesz uprawnień administratora”. Albo zaznacz folder w programie i kliknij <b>Odbezpiecz zaznaczony</b>, żeby przywrócić zwykłe uprawnienia.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="tryby">
+  <div class="wrap">
+    <h2>Dwa tryby ochrony</h2>
+    <p class="pod">Tryb wybierasz osobno dla każdego folderu.</p>
+    <table class="t">
+      <tr><th>Co może uczeń?</th><th>Tylko odczyt</th><th>Odczyt i dodawanie plików</th></tr>
+      <tr><td>Otwierać i kopiować pliki</td><td>✅</td><td>✅</td></tr>
+      <tr><td>Dodawać nowe pliki i foldery</td><td>❌</td><td>✅</td></tr>
+      <tr><td>Zapisywać zmiany w plikach</td><td>❌</td><td>✅</td></tr>
+      <tr><td>Zmieniać nazwy, przenosić</td><td>❌</td><td>❌</td></tr>
+      <tr><td><b>Usuwać pliki i foldery</b></td><td>❌</td><td>❌</td></tr>
+      <tr><td><b>Administrator: wszystko</b></td><td>✅</td><td>✅</td></tr>
+    </table>
+    <div class="uwaga"><b>Dobrze wiedzieć:</b> w trybie „Odczyt i dodawanie plików” uczeń nie usunie pliku, ale może nadpisać jego treść (np. zapisać pusty dokument). Do materiałów, które nie mogą się zmienić, używaj trybu <b>Tylko odczyt</b>.</div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>Dla informatyka: wiersz poleceń</h2>
+    <p class="pod">Program można wywołać ze skryptu, zadania harmonogramu albo zasad grupy (GPO). Kod wyjścia: 0 = sukces, 1 = błąd, 2 = brak uprawnień administratora.</p>
+<pre>Zabezpieczator.exe /zabezpiecz "C:\Szkola\Materialy"
+Zabezpieczator.exe /zabezpiecz "C:\Szkola\Prace uczniow" /zapis
+Zabezpieczator.exe /odbezpiecz "C:\Szkola\Materialy"
+Zabezpieczator.exe /napraw        &lt;- ponownie nakłada ochronę na wszystkie foldery z listy</pre>
+    <p class="pod" style="margin-top:18px">Co dokładnie ustawia program na chronionym folderze (dziedziczenie z folderu nadrzędnego zostaje wyłączone):</p>
+<pre>Właściciel:        BUILTIN\Administratorzy  (cały folder i zawartość)
+Administratorzy:   Pełna kontrola
+SYSTEM:            Pełna kontrola
+Użytkownicy:       Odczyt i wykonanie   (+ Zapis w trybie /zapis), BEZ Usuwania
+OWNER RIGHTS:      tak samo jak Użytkownicy (twórca pliku nie zmieni uprawnień)</pre>
+  </div>
+</section>
+
+<section id="pytania">
+  <div class="wrap">
+    <h2>Pytania</h2>
+    <details><summary>Czy program musi być cały czas uruchomiony?</summary><p>Nie. Zabezpieczenie zapisuje się w systemie plików i działa po zamknięciu programu, po restarcie i na każdym koncie.</p></details>
+    <details><summary>Czy uczeń z konta bez uprawnień administratora może to obejść?</summary><p>Nie przez Eksplorator, wiersz poleceń ani PowerShell. Do zdjęcia ochrony potrzebne jest konto z prawami administratora. Dlatego uczniowie powinni korzystać ze zwykłych kont (typ „Użytkownik standardowy”).</p></details>
+    <details><summary>Nauczyciel ma konto administratora, ale nie może usunąć pliku?</summary><p>To normalne. Windows najpierw uruchamia Eksplorator bez pełnych uprawnień, więc przy usuwaniu pokaże okno „Potrzebujesz uprawnień administratora”. Kliknij <b>Kontynuuj</b>.</p></details>
+    <details><summary>Czy da się zabezpieczyć cały dysk albo folder Windows?</summary><p>Nie. Program celowo blokuje dyski, foldery systemowe, Program Files, ProgramData, AppData i całe profile użytkowników, bo zmiana ich uprawnień mogłaby uszkodzić system.</p></details>
+    <details><summary>Czy działa na pendrive lub dysku sieciowym?</summary><p>Zabezpieczenie działa tylko na dyskach z systemem plików NTFS. Pendrive’y z FAT32/exFAT nie obsługują uprawnień. Na udziałach sieciowych lepiej ustawić uprawnienia bezpośrednio na serwerze.</p></details>
+    <details><summary>Jak wszystko cofnąć?</summary><p>Zaznacz folder na liście i kliknij <b>Odbezpiecz zaznaczony</b>. Folder znowu dziedziczy zwykłe uprawnienia z folderu nadrzędnego.</p></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <img src="logo.png" alt="">
+    <div>
+      <b style="color:#fff">Zabezpieczator</b> – program dla Szkoły Podstawowej Nr 6 im. Michała Elwiro Andriollego.<br>
+      Kod źródłowy (C#) jest w folderze <a href="https://github.com/TechnikTomek/zabezpieczator/tree/main/src">src</a> repozytorium.
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
